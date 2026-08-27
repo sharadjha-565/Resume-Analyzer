@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Analyzer</title>
+  <meta name="description" content="AI-powered ATS-style resume analyzer with semantic job matching." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">AI • NLP • ATS ANALYSIS</div>
+      <h1>Resume Analyzer</h1>
+      <p>Compare your resume with a job description using semantic similarity, skills matching and explainable ATS-style scoring.</p>
+    </header>
+
+    <section class="card input-card">
+      <div class="field">
+        <label for="resume">Resume</label>
+        <input id="resume" type="file" accept=".pdf,.docx,.txt" />
+        <small id="file-name">PDF, DOCX or TXT • Max recommended size: 10 MB</small>
+      </div>
+      <div class="field">
+        <label for="job-description">Job Description</label>
+        <textarea id="job-description" rows="12" placeholder="Paste the complete job description here..."></textarea>
+      </div>
+      <button id="analyze" class="primary">Analyze Resume</button>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="score-grid">
+        <div class="card score-card">
+          <span>ATS-style score</span>
+          <strong id="ats-score">0%</strong>
+          <div class="progress"><i id="ats-bar"></i></div>
+          <small>Heuristic score; not a proprietary ATS score.</small>
+        </div>
+        <div class="card mini"><span>Semantic</span><strong id="semantic-score">0%</strong></div>
+        <div class="card mini"><span>Skills</span><strong id="skill-score">0%</strong></div>
+        <div class="card mini"><span>Keywords</span><strong id="keyword-score">0%</strong></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>Score breakdown</h2>
+          <div id="breakdown"></div>
+        </div>
+        <div class="card">
+          <h2>Skills</h2>
+          <h3>Matched</h3><div id="matched" class="tags"></div>
+          <h3>Missing</h3><div id="missing" class="tags"></div>
+          <h3>Extra</h3><div id="extra" class="tags"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recommendations</h2>
+        <div id="recommendations" class="recommendations"></div>
+      </div>
+    </section>
+
+    <footer>Resume Analyzer • Built with FastAPI, NLP, TF-IDF and Sentence Transformers</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
